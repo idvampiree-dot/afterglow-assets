@@ -19,6 +19,7 @@ jobs:
           python-version: "3.x"
       - name: Extract and inspect
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           python scripts/inspect-site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
