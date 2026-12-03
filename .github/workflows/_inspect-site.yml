@@ -1,0 +1,39 @@
+name: Temporary site archive export
+
+on:
+  push:
+    paths:
+      - ".github/workflows/_inspect-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("afterglow-site(16).zip")
+          out = Path("site-unpacked")
+          out.mkdir(exist_ok=True)
+          with ZipFile(archive) as z:
+              z.extractall(out)
+          inventory = []
+          for p in sorted(out.rglob("*")):
+              if p.is_file():
+                  inventory.append(f"{p.relative_to(out)}\t{p.stat().st_size}")
+          Path("site-inventory.txt").write_text("\n".join(inventory), encoding="utf-8")
+          print("\n".join(inventory))
+          PY
+          zip -qr afterglow-site-unpacked.zip site-unpacked site-inventory.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: afterglow-site-unpacked
+          path: afterglow-site-unpacked.zip
+          retention-days: 3
