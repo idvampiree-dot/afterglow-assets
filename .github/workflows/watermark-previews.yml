@@ -21,6 +21,10 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 "$SOURCE_URL" -o source.mp4
           ffprobe -v error -show_entries format=duration -of default=nw=1 source.mp4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
       - name: Extract frame and lossless preview crops
         run: |
           set -euo pipefail
