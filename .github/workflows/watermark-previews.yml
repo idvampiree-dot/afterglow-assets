@@ -30,13 +30,13 @@ jobs:
           mkdir -p output
           ffmpeg -y -ss 18 -i source.mp4 -frames:v 1 output/frame-18s.png
           # Skeet Watermark settings panel, with a small safety margin.
-          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=260:175:375:280,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv420p output/watermark-settings-lossless.mp4
-          # Full watermark card: provisional wide crop around the right-of-center Preview Lua area.
-          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=280:120:1260:490,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv420p output/ingame-watermark-lossless.mp4
+          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=300:170:360:275,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv420p output/watermark-settings-lossless.mp4
+          # Complete in-game watermark area with the Preview Lua text centered.
+          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=400:180:1450:560,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv420p output/ingame-watermark-lossless.mp4
           ffprobe -v error -show_entries stream=width,height,codec_name -of default=nw=1 output/watermark-settings-lossless.mp4
           ffprobe -v error -show_entries stream=width,height,codec_name -of default=nw=1 output/ingame-watermark-lossless.mp4
-          ffmpeg -y -ss 18 -i source.mp4 -vf "crop=260:175:375:280,scale=780:525" -frames:v 1 output/watermark-settings-poster.png
-          ffmpeg -y -ss 18 -i source.mp4 -vf "crop=280:120:1260:490,scale=840:360" -frames:v 1 output/ingame-watermark-poster.png
+          ffmpeg -y -ss 18 -i source.mp4 -vf "crop=300:170:360:275,scale=900:510" -frames:v 1 output/watermark-settings-poster.png
+          ffmpeg -y -ss 18 -i source.mp4 -vf "crop=400:180:1450:560,scale=1000:450" -frames:v 1 output/ingame-watermark-poster.png
       - uses: actions/upload-artifact@v4
         with:
           name: watermark-preview-assets
