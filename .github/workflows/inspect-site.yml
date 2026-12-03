@@ -6,6 +6,7 @@ on:
       - ".github/workflows/inspect-site.yml"
       - "scripts/inspect-site.py"
       - "scripts/inspect-source.py"
+      - "scripts/build-site.py"
 permissions:
   contents: write
 jobs:
@@ -23,10 +24,19 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg
           python scripts/inspect-site.py
           python scripts/inspect-source.py
+          python scripts/build-site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _transfer/site-inspection.md _transfer/source _transfer/video-info.json _transfer/previews/*.b64.txt _transfer/youtube-info.json _transfer/youtube-contact.b64.txt
+          git add _transfer/site-inspection.md _transfer/source _transfer/video-info.json _transfer/previews/*.b64.txt _transfer/youtube-info.json _transfer/youtube-contact.b64.txt _out/afterglow-site-fixed.zip _out/build-summary.json
           git commit -m "Inspect extracted site archive" || true
           git push origin HEAD:tmp/site16-transfer
 
 # Trigger inspection after base64 whitespace fix
+
+      - name: Upload repaired site archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: afterglow-site-fixed
+          path: _out/afterglow-site-fixed.zip
+          if-no-files-found: error
+          retention-days: 14
