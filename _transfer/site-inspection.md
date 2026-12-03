@@ -1,4 +1,27 @@
-# Extracted site archive inspection\n\nArchive bytes: 6160199\nFiles: 12\n\n- afterglow-site/README.md (893 bytes)\n- afterglow-site/assets/afterglow-demo.mp4 (3268947 bytes)\n- afterglow-site/assets/screens/anti-aim.png (565925 bytes)\n- afterglow-site/assets/screens/home.png (844770 bytes)\n- afterglow-site/assets/screens/misc.png (567134 bytes)\n- afterglow-site/assets/screens/ragebot.png (526271 bytes)\n- afterglow-site/assets/screens/visuals.png (594912 bytes)\n- afterglow-site/index.html (6671 bytes)\n- afterglow-site/script.js (14016 bytes)\n- afterglow-site/social-links.js (155 bytes)\n- afterglow-site/start-local.bat (37 bytes)\n- afterglow-site/styles.css (38844 bytes)\n\n## HTML documents\n\n### afterglow-site/index.html\n\n--- HTML SOURCE ---\n<!doctype html>
+# Extracted site archive inspection
+
+Archive bytes: 6160199
+Files: 12
+
+- afterglow-site/README.md (893 bytes)
+- afterglow-site/assets/afterglow-demo.mp4 (3268947 bytes)
+- afterglow-site/assets/screens/anti-aim.png (565925 bytes)
+- afterglow-site/assets/screens/home.png (844770 bytes)
+- afterglow-site/assets/screens/misc.png (567134 bytes)
+- afterglow-site/assets/screens/ragebot.png (526271 bytes)
+- afterglow-site/assets/screens/visuals.png (594912 bytes)
+- afterglow-site/index.html (6671 bytes)
+- afterglow-site/script.js (14016 bytes)
+- afterglow-site/social-links.js (155 bytes)
+- afterglow-site/start-local.bat (37 bytes)
+- afterglow-site/styles.css (38844 bytes)
+
+## HTML documents
+
+### afterglow-site/index.html
+
+--- HTML SOURCE ---
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
@@ -114,4 +137,15 @@
   <script src="script.js"></script>
 </body>
 </html>
-\n--- END HTML ---\n\n## Media references\n
+
+--- END HTML ---
+
+## Media references
+
+### afterglow-site/script.js
+- assets/afterglow-demo.mp4?v=3x-20261202c-edge1
+- assets/screens/anti-aim.png?v=3x-20261202c-edge1
+- assets/screens/home.png?v=3x-20261202c-edge1
+- assets/screens/misc.png?v=3x-20261202c-edge1
+- assets/screens/ragebot.png?v=3x-20261202c-edge1
+- assets/screens/visuals.png?v=3x-20261202c-edge1
