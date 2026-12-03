@@ -5,7 +5,7 @@ parts=sorted((root/'_transfer').glob('site16-*.txt'))
 if len(parts)!=21:
     raise SystemExit(f'Expected 21 archive chunks, found {len(parts)}')
 encoded=''.join(p.read_text(encoding='ascii').strip() for p in parts)
-archive=base64.b64decode(encoded, validate=True)
+archive=base64.b64decode(''.join(encoded.split()))
 zpath=Path('/tmp/site16.zip'); zpath.write_bytes(archive)
 out=Path('/tmp/site16-unpacked'); out.mkdir(exist_ok=True)
 with zipfile.ZipFile(zpath) as z: z.extractall(out)
