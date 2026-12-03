@@ -1,0 +1,75 @@
+{
+  "archive": "afterglow-site-fixed.zip",
+  "archive_bytes": 50367465,
+  "site_files": 16,
+  "videos": {
+    "afterglow-demo.mp4": {
+      "bytes": 1524381,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1628,
+            "height": 1448,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "24/1"
+          }
+        ],
+        "format": {
+          "duration": "49.958333",
+          "size": "1524381"
+        }
+      }
+    },
+    "feature-watermark-menu.mp4": {
+      "bytes": 22574608,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "60/1"
+          },
+          {
+            "codec_name": "aac",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "84.310998",
+          "size": "22574608"
+        }
+      }
+    },
+    "feature-watermark-game.mp4": {
+      "bytes": 22800423,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "60/1"
+          },
+          {
+            "codec_name": "aac",
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "84.310998",
+          "size": "22800423"
+        }
+      }
+    }
+  }
+}
