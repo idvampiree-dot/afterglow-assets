@@ -25,3 +25,5 @@ jobs:
           git add _transfer/site-inspection.md
           git commit -m "Inspect extracted site archive" || true
           git push origin HEAD:tmp/site16-transfer
+
+# Trigger inspection after base64 whitespace fix
