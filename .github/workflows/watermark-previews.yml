@@ -1,0 +1,39 @@
+name: Build Watermark previews
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/watermark-previews.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source recording
+        env:
+          SOURCE_URL: "https://storage.googleapis.com/vidiq-user-videos/6d8b9950-2fee-4c9a-b789-76c0d441a57b/2c67b2f5-2a1a-4421-bed0-9ce6ae928aa8.mp4?GoogleAccessId=ai-proxy-20261001%40studious-pen-429.vid.io.iam.gserviceaccount.com&Expires=1796907934&Signature=LvZ%2B7LcxVQxA7eZ7LRHIBfbLMYDnUFMenKtWn8MlPJtFpAkVGdmyXfCTW8qFQpss9LNCRUB4LYjlhIOOqfr2rHJjRj63s8cBeariYngLrAg6LIh%2BgRnoXrzSLdiUqU7ZuSK%2BfLo8VJ3AFMnIik%2FIB3S8696mjK5SDvuN4gQ4NFt6AuJaOdO95lvrY4hHM8N0%2FicoLP8xHvcFY4Vtnp1nLxFhiURfDQr1IL9SuggRcqeoldlt5JfVTUBdAWFuz8aOwSZeAextqET7%2FcHfgV3n9avN1QfgQ1dY90IjsevZqHSg6nUiZNTt%2F4oxGHPWYy3kNQHOe%2BvpT4dSoALC2yfXoQ%3D%3D"
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "$SOURCE_URL" -o source.mp4
+          ffprobe -v error -show_entries format=duration -of default=nw=1 source.mp4
+      - name: Extract frame and lossless preview crops
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          ffmpeg -y -ss 18 -i source.mp4 -frames:v 1 output/frame-18s.png
+          # Skeet Watermark settings panel, with a small safety margin.
+          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=370:290:155:380,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv444p output/watermark-settings-lossless.mp4
+          # Full watermark card: provisional wide crop around the right-of-center Preview Lua area.
+          ffmpeg -y -ss 2 -i source.mp4 -vf "crop=300:120:650:500,fps=24" -an -c:v libx264 -preset veryfast -crf 0 -pix_fmt yuv444p output/ingame-watermark-candidate-lossless.mp4
+          ffprobe -v error -show_entries stream=width,height,codec_name -of default=nw=1 output/watermark-settings-lossless.mp4
+          ffprobe -v error -show_entries stream=width,height,codec_name -of default=nw=1 output/ingame-watermark-candidate-lossless.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watermark-preview-assets
+          path: output/
+          retention-days: 3
